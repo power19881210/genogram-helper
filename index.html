@@ -48,6 +48,10 @@ section{padding:56px 0}section h2{font-size:28px;margin:0 0 8px;text-align:cente
 .phone{display:flex;gap:18px;align-items:center}.phone img{width:42%;max-width:200px}
 .privacy{background:var(--acc2);border-radius:18px;padding:28px 30px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center}
 .privacy svg{width:56px;height:56px;stroke:var(--acc);fill:none;stroke-width:1.6}
+.free{margin-top:18px;border:2px solid var(--acc);border-radius:18px;padding:22px 30px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;background:#fff}
+.free svg{width:56px;height:56px;stroke:var(--acc);fill:none;stroke-width:1.6}
+.free h3{margin:0 0 6px;font-size:20px}.free p{margin:0;color:#4a4458}
+@media (max-width:860px){.free{grid-template-columns:1fr;text-align:center;padding:20px}.free svg{margin:0 auto}}
 .privacy h3{margin:0 0 6px;font-size:20px}.privacy p{margin:0;color:#4a4458}
 details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
 details summary{cursor:pointer;font-weight:700}details p,details ol{margin:10px 0 0;color:#4a4458}
@@ -74,7 +78,7 @@ footer .credit{font-size:15.5px;color:#fff;margin-bottom:4px}
 
 <div class="hero"><div class="wrap">
   <div>
-    <span class="badge">v3.1・免費・資料不上傳</span>
+    <span class="badge">v3.1・免費使用・資料不上傳</span>
     <h1>家系圖與生態圖<br>一下子就畫好</h1>
     <p class="lead">為學校輔導工作設計的繪圖工具。勾選家庭成員就自動畫好、排整齊；多段婚姻、重組家庭、同性伴侶收養都有範例可以照著畫。</p>
     <div class="cta">
@@ -137,6 +141,8 @@ footer .credit{font-size:15.5px;color:#fff;margin-bottom:4px}
 <section style="padding-top:0"><div class="wrap">
   <div class="privacy"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
     <div><h3>個案資料不會上傳</h3><p>所有版本都在你自己的電腦、手機或瀏覽器裡執行，圖和資料不會傳到任何伺服器。Android 版沒有申請網路權限；線上版也只是在瀏覽器裡執行，畫好的圖存在你自己的瀏覽器中。需要的話可以替檔案設定密碼。</p></div></div>
+  <div class="free"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+    <div><h3>免費使用，請勿拿來營利</h3><p>家系圖小幫手免費提供給輔導老師、社工與助人工作者使用，歡迎分享給需要的夥伴。<b>請勿將本程式販售、收費提供，或用於其他營利用途。</b></p></div></div>
 </div></section>
 
 <section id="faq" style="padding-top:0"><div class="wrap">
@@ -150,6 +156,7 @@ footer .credit{font-size:15.5px;color:#fff;margin-bottom:4px}
 
 <footer><div class="wrap">
   <div class="credit">設計：屏東縣復興國小 專輔老師 張育宏 與 Claude 共同協作</div>
+  <div style="margin:6px 0">本程式免費使用，請勿拿來營利。</div>
   <div>Email：<a href="mailto:yuhungcareu@gmail.com">yuhungcareu@gmail.com</a>　｜　家系圖小幫手 v3.1</div>
 </div></footer>
 </body>
