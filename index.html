@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>家系圖小幫手｜家系圖與生態圖繪製工具</title>
+<meta name="description" content="學校輔導工作用的家系圖與生態圖繪製工具：Windows、網頁、Android 版，免費使用，資料不上傳。">
+<link rel="icon" href="img/icon.png">
+<style>
+:root{--acc:#6d4bb8;--accd:#553897;--acc2:#efe9fa;--ink:#24212b;--quiet:#6b6676;--line:#e6e1ee;--bg:#faf9fc}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.7}
+a{color:var(--accd)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+header.top{background:var(--acc);color:#fff}
+.nav{display:flex;align-items:center;gap:12px;height:58px}
+.nav b{font-size:17px;letter-spacing:.04em}.nav .sp{flex:1}
+.nav a{color:#fff;text-decoration:none;font-size:14px;opacity:.9;padding:6px 10px;border-radius:8px}.nav a:hover{background:rgba(255,255,255,.14)}
+.logo{width:34px;height:34px;border-radius:9px;background:rgba(255,255,255,.18);display:grid;place-items:center}.logo svg{width:24px;height:24px}
+.hero{background:linear-gradient(180deg,var(--acc) 0%,#7b5ac4 100%);color:#fff;padding:46px 0 70px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+.hero h1{font-size:40px;line-height:1.25;margin:0 0 12px;letter-spacing:.02em}
+.hero p.lead{font-size:17.5px;margin:0 0 24px;opacity:.95}
+.badge{display:inline-block;background:rgba(255,255,255,.18);border-radius:999px;padding:3px 12px;font-size:13px;margin-bottom:14px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:12px;font-weight:700;font-size:16px;text-decoration:none;border:0;cursor:pointer}
+.btn.y{background:#ffd166;color:#3b2600}.btn.y:hover{background:#ffdf8a}
+.btn.w{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.45)}.btn.w:hover{background:rgba(255,255,255,.24)}
+.btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.shot{border-radius:14px;box-shadow:0 18px 50px rgba(30,10,60,.35);width:100%;display:block;border:4px solid rgba(255,255,255,.35)}
+.note{font-size:13.5px;opacity:.85;margin-top:14px}
+section{padding:56px 0}section h2{font-size:28px;margin:0 0 8px;text-align:center}section .sub{text-align:center;color:var(--quiet);margin:0 0 32px}
+.dl{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 20px;display:flex;flex-direction:column;gap:8px;box-shadow:0 2px 8px rgba(40,20,80,.04)}
+.card h3{margin:0;font-size:18px;display:flex;align-items:center;gap:8px}.card h3 svg{width:24px;height:24px;stroke:var(--acc);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card p{margin:0;color:var(--quiet);font-size:14.5px;flex:1}
+.card .btn{justify-content:center;font-size:15px;padding:10px 14px;background:var(--acc);color:#fff}.card .btn:hover{background:var(--accd)}
+.card small{color:var(--quiet);font-size:12.5px;text-align:center}
+.card.main{border:2px solid var(--acc)}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.f{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.f b{display:block;font-size:16px;margin-bottom:4px;color:var(--accd)}.f span{color:var(--quiet);font-size:14.5px}
+.gal{display:grid;grid-template-columns:1.4fr 1fr;gap:18px;align-items:start}
+.gal figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px}
+.gal img{width:100%;border-radius:8px;display:block}.gal figcaption{font-size:13.5px;color:var(--quiet);text-align:center;margin-top:6px}
+.gal .col{display:grid;gap:18px}
+.phone{display:flex;gap:18px;align-items:center}.phone img{width:42%;max-width:200px}
+.privacy{background:var(--acc2);border-radius:18px;padding:28px 30px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center}
+.privacy svg{width:56px;height:56px;stroke:var(--acc);fill:none;stroke-width:1.6}
+.privacy h3{margin:0 0 6px;font-size:20px}.privacy p{margin:0;color:#4a4458}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+details summary{cursor:pointer;font-weight:700}details p,details ol{margin:10px 0 0;color:#4a4458}
+footer{background:#2b2238;color:#d9d2e6;padding:30px 0;text-align:center;font-size:14px}footer a{color:#fff}
+footer .credit{font-size:15.5px;color:#fff;margin-bottom:4px}
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr}.hero h1{font-size:31px}.hero{padding:30px 0 46px}
+  .dl{grid-template-columns:1fr 1fr}.feat{grid-template-columns:1fr 1fr}.gal{grid-template-columns:1fr}
+  .nav a.hide-m{display:none}
+}
+@media (max-width:560px){
+  .dl,.feat{grid-template-columns:1fr}.cta .btn{flex:1 1 100%;justify-content:center}
+  .privacy{grid-template-columns:1fr;text-align:center}.privacy svg{margin:0 auto}
+  section{padding:40px 0}section h2{font-size:24px}.phone{flex-direction:column}.phone img{width:60%}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap nav">
+  <span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3.5" width="6" height="6"/><circle cx="18" cy="6.5" r="3"/><path d="M6 9.5V13h12V9.5M12 13v3"/><circle cx="12" cy="19" r="2.6" fill="#fff"/></svg></span>
+  <b>家系圖小幫手</b><span class="sp"></span>
+  <a href="#download">下載</a><a href="#features" class="hide-m">功能</a><a href="#faq" class="hide-m">安裝問題</a><a href="app.html">線上使用</a>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <div>
+    <span class="badge">v3.1・免費・資料不上傳</span>
+    <h1>家系圖與生態圖<br>一下子就畫好</h1>
+    <p class="lead">為學校輔導工作設計的繪圖工具。勾選家庭成員就自動畫好、排整齊；多段婚姻、重組家庭、同性伴侶收養都有範例可以照著畫。</p>
+    <div class="cta">
+      <a class="btn y" href="app.html"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>直接線上使用</a>
+      <a class="btn w" href="#download"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>下載 Windows／Android 版</a>
+    </div>
+    <p class="note">線上版不需要安裝，用電腦或手機的瀏覽器打開就能畫；畫好的圖只存在你自己的瀏覽器裡。</p>
+  </div>
+  <img class="shot" src="img/desktop.jpg" alt="家系圖小幫手的畫面：三段婚姻與同居伴侶的家系圖">
+</div></div>
+
+<section id="download"><div class="wrap">
+  <h2>下載</h2><p class="sub">四種版本功能相同，選適合你的一種。</p>
+  <div class="dl">
+    <div class="card main"><h3><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg>Windows 安裝版</h3>
+      <p>建立桌面捷徑；存檔的 .geno 檔點兩下就能打開。最推薦。</p>
+      <a class="btn" href="downloads/GenogramHelper_Setup_v3.1.zip">下載安裝版</a><small>Windows 10／11・約 2.6 MB</small></div>
+    <div class="card"><h3><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M10 7h4"/></svg>Windows 免安裝版</h3>
+      <p>解壓縮後直接執行，適合學校電腦或放隨身碟帶著走。</p>
+      <a class="btn" href="downloads/GenogramHelper_Portable_v3.1.zip">下載免安裝版</a><small>不需要系統管理員權限・約 3.3 MB</small></div>
+    <div class="card"><h3><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>Android 版</h3>
+      <p>手機、平板觸控操作：兩指縮放、長按叫出選單。完全離線。</p>
+      <a class="btn" href="downloads/GenogramHelper_Android_v3.1.apk">下載 APK</a><small>Android 8.0 以上・約 0.4 MB</small></div>
+    <div class="card"><h3><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>網頁版</h3>
+      <p>可以<a href="app.html">直接線上使用</a>，或下載單一網頁檔，離線也能用。</p>
+      <a class="btn" href="downloads/GenogramHelper_Web_v3.1.html" download>下載網頁檔</a><small>用 Chrome 或 Edge 開啟</small></div>
+  </div>
+  <p class="sub" style="margin:22px 0 0">第一次安裝遇到 Windows 擋下來？看 <a href="downloads/INSTALL_GUIDE.html">圖解安裝說明</a> 或下方的<a href="#faq">安裝問題</a>。</p>
+</div></section>
+
+<section id="features" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
+  <h2>功能</h2><p class="sub">熟悉 Word 就會用：上方是 Word 式功能區，右鍵選單、Ctrl+C／V 都可以用。</p>
+  <div class="feat">
+    <div class="f"><b>快速建立家庭</b><span>勾選父母、手足、祖父母、繼親，自動畫好並圈出同住範圍。</span></div>
+    <div class="f"><b>自動整理版面</b><span>一鍵依世代排列，兄弟姊妹依年齡由左到右。</span></div>
+    <div class="f"><b>年齡自動計算</b><span>填出生年（西元或民國），每年自動更新；已歿自動畫 X。</span></div>
+    <div class="f"><b>完整的關係線</b><span>結婚、同居、分居、離婚、再婚；親生、收養、寄養、雙胞胎；親密、衝突、疏離、斷絕。</span></div>
+    <div class="f"><b>Word 式表格</b><span>插入表格、合併儲存格、貼上 Excel；自動產生家庭成員表。</span></div>
+    <div class="f"><b>圖例、年表、頁首</b><span>自動圖例、家庭事件年表、個案編號與繪製者資訊。</span></div>
+    <div class="f"><b>時間檢視</b><span>拖曳年份，看某一年家裡的樣貌和當時的年齡。</span></div>
+    <div class="f"><b>生態圖</b><span>以案主家庭為中心，畫出學校、醫療、社福等外部系統的連結。</span></div>
+    <div class="f"><b>匯入 PPT／Word</b><span>以前用 PowerPoint 或 Word 圖案畫的家系圖，可以轉成可編輯的圖。</span></div>
+    <div class="f"><b>匯出可編輯的檔案</b><span>PDF、PowerPoint 裡的符號和文字都能再修改；也可存 PNG、直接貼到 Word。</span></div>
+    <div class="f"><b>保護個案隱私</b><span>檔案可設密碼加密；匯出時可一鍵去識別化，姓名換成稱謂代號。</span></div>
+    <div class="f"><b>指南與範例</b><span>內建符號說明、多段婚姻畫法、重組家庭、同性伴侶收養等範例。</span></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>畫面</h2><p class="sub">電腦、平板、手機都能用。</p>
+  <div class="gal">
+    <figure><img src="img/import.jpg" alt="從 PowerPoint 匯入的家系圖"><figcaption>從 PowerPoint 匯入的家系圖：離婚、同居、繼父、同住範圍都自動辨識</figcaption></figure>
+    <div class="col">
+      <figure><img src="img/table.jpg" alt="家庭成員表與圖例"><figcaption>自動產生的家庭成員表與圖例</figcaption></figure>
+      <figure class="phone"><img src="img/phone.jpg" alt="手機版畫面"><figcaption style="text-align:left">手機版：功能列可以左右滑，「符號與線條」「屬性」從下方按鈕拉出；兩指縮放、長按開選單。</figcaption></figure>
+    </div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="privacy"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+    <div><h3>個案資料不會上傳</h3><p>所有版本都在你自己的電腦、手機或瀏覽器裡執行，圖和資料不會傳到任何伺服器。Android 版沒有申請網路權限；線上版也只是在瀏覽器裡執行，畫好的圖存在你自己的瀏覽器中。需要的話可以替檔案設定密碼。</p></div></div>
+</div></section>
+
+<section id="faq" style="padding-top:0"><div class="wrap">
+  <h2>安裝問題</h2><p class="sub">第一次使用常見的狀況</p>
+  <details><summary>Windows 出現「Windows 已保護您的電腦」</summary><p>按「<b>其他資訊</b>」→「<b>仍要執行</b>」。這是因為程式沒有向微軟購買商業簽章，不是病毒。如果學校電腦連這樣都擋下來，可以改用<a href="app.html">線上版</a>或網頁檔。</p></details>
+  <details><summary>下載的 zip 打不開、或執行時說找不到檔案</summary><p>請先在 zip 上按右鍵 →「<b>內容</b>」→ 勾選「<b>解除封鎖</b>」→ 確定；再按右鍵「<b>全部解壓縮</b>」，到解壓縮出來的資料夾裡執行。不要直接在 zip 裡面點兩下執行。詳細圖解見<a href="downloads/INSTALL_GUIDE.html">安裝說明</a>。</p></details>
+  <details><summary>Android 手機說「無法安裝此來源的應用程式」</summary><ol><li>按「設定」→ 打開「允許這個來源」→ 返回再按「安裝」。</li><li>如果 Google Play 安全防護跳出提醒，按「更多詳細資料」→「仍要安裝」（因為不是從 Play 商店下載的）。</li></ol></details>
+  <details><summary>線上版的圖存在哪裡？換電腦還在嗎？</summary><p>線上版會自動存在<b>這台電腦的這個瀏覽器</b>裡，換電腦或清除瀏覽器資料就不見了。重要的圖請按「儲存」存成 .geno 檔，之後任何版本都能打開。</p></details>
+  <details><summary>舊的 Word 或 PowerPoint 家系圖可以用嗎？</summary><p>可以。按「常用」→「匯入 PPT／Word」，選 .pptx 或 .docx 檔，用「圖案」畫的人物和線條會自動轉成家系圖（貼上的圖片無法轉換）。</p></details>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="credit">設計：屏東縣復興國小 專輔老師 張育宏 與 Claude 共同協作</div>
+  <div>Email：<a href="mailto:yuhungcareu@gmail.com">yuhungcareu@gmail.com</a>　｜　家系圖小幫手 v3.1</div>
+</div></footer>
+</body>
+</html>

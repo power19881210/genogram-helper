@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>家系圖小幫手｜安裝與解除封鎖圖解</title>
+<style>
+/* VOICE: patient, step-by-step help for colleagues who are not computer people
+   IDEA: a printed how-to card set — numbered steps, each with a picture of the screen
+   PICTURE: simplified drawings of the Windows dialogs with the click target circled
+   COLOUR and TYPE: white paper, deep violet steps, red rings for "click here"; Microsoft JhengHei
+   LAYOUT: one calm column, step number left, picture right; stacks on narrow screens */
+:root{--ink:#1f2328;--quiet:#5f5b55;--acc:#6d4bb8;--acc2:#efe9fa;--line:#e0dcd5;--hot:#d9302c;--bg:#f7f6f3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif}
+header{background:var(--acc);color:#fff;padding:28px max(5vw,18px) 24px}
+header h1{margin:0 0 6px;font-size:clamp(24px,3.2vw,34px);line-height:1.15}
+header p{margin:0;opacity:.92;max-width:760px}
+main{max-width:1000px;margin:0 auto;padding:18px max(4vw,14px) 60px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px}
+.toc a{background:#fff;border:1px solid var(--line);border-radius:18px;padding:5px 14px;color:var(--acc);text-decoration:none;font-size:14px}
+h2{font-size:21px;margin:30px 0 10px;padding-top:6px}
+.step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:12px 0}
+.step .n{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;margin-right:8px}
+.step h3{margin:2px 0 8px;font-size:18px;display:flex;align-items:center}
+.step p,.step li{color:var(--quiet);font-size:15px}.step b{color:var(--ink)}
+.step ol{margin:6px 0;padding-left:20px}
+.fig svg{width:100%;height:auto;display:block}
+.note{background:var(--acc2);border-radius:10px;padding:10px 14px;margin:10px 0;font-size:14.5px}
+.warn{background:#fdecea;border-radius:10px;padding:10px 14px;margin:10px 0;font-size:14.5px}
+table{border-collapse:collapse;width:100%;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:15px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#faf9f7;color:var(--quiet);font-weight:600}
+small.fignote{display:block;color:var(--quiet);font-size:12.5px;margin-top:4px;text-align:right}
+@media(max-width:760px){.step{grid-template-columns:1fr}}
+@media print{body{background:#fff}.step{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><h1>家系圖小幫手：安裝與解除封鎖圖解</h1>
+<p>Windows 對沒有購買數位簽章的小程式會特別小心，所以第一次使用時常會被擋下來。照下面的步驟做，大多數電腦都能順利使用。</p></header>
+<main>
+<div class="toc"><a href="#a">一、解除封鎖</a><a href="#b">二、解壓縮</a><a href="#c">三、被 Windows 擋住時</a><a href="#d">四、安裝（安裝版）</a><a href="#e">五、還是不行怎麼辦</a></div>
+
+<h2 id="a">一、下載後先「解除封鎖」（建議，可減少後面的警告）</h2>
+<div class="step"><div><h3><span class="n">1</span>在壓縮檔上按右鍵 →「內容」</h3>
+<ol><li>找到剛下載的壓縮檔（通常在「下載」資料夾）。</li><li>在檔案上按<b>滑鼠右鍵</b>，選最下面的<b>「內容」</b>。</li></ol>
+<p>Windows 11 若右鍵選單很短，先點「顯示其他選項」。</p></div>
+<div class="fig"><svg viewBox="0 0 420 250" role="img" aria-label="右鍵選單示意圖，內容被圈起來">
+<rect x="10" y="10" width="140" height="230" rx="8" fill="#fff" stroke="#cfcac2"/><rect x="30" y="30" width="60" height="70" rx="6" fill="#e9e5df"/><path d="M45 50h30M45 62h30M45 74h22" stroke="#9a948c" stroke-width="4"/><text x="60" y="122" text-anchor="middle" font-size="12" fill="#333">家系圖小幫手_</text><text x="60" y="138" text-anchor="middle" font-size="12" fill="#333">v3.1.zip</text>
+<path d="M95 95l18 20-8 1 5 10-4 2-5-10-6 6z" fill="#222"/>
+<rect x="160" y="40" width="240" height="196" rx="8" fill="#fff" stroke="#cfcac2"/><g font-size="14" fill="#333"><text x="180" y="68">開啟</text><text x="180" y="98">全部解壓縮…</text><text x="180" y="128">釘選到「快速存取」</text><text x="180" y="158">複製為路徑</text><line x1="172" y1="174" x2="388" y2="174" stroke="#e5e1da"/><text x="180" y="200">內容</text></g>
+<rect x="170" y="182" width="220" height="28" rx="6" fill="none" stroke="#d9302c" stroke-width="3"/><text x="398" y="230" text-anchor="end" font-size="12" fill="#d9302c">點這裡</text></svg><small class="fignote">示意圖，實際畫面依 Windows 版本略有不同</small></div></div>
+
+<div class="step"><div><h3><span class="n">2</span>勾選「解除封鎖」→ 確定</h3>
+<ol><li>在「一般」頁籤最下面，會看到「安全性：這個檔案來自其他電腦…」。</li><li>勾選右邊的<b>「解除封鎖」</b>。</li><li>按<b>「確定」</b>。</li></ol>
+<p>沒有看到這一行，代表電腦沒有封鎖它，直接做下一步即可。</p></div>
+<div class="fig"><svg viewBox="0 0 420 270" role="img" aria-label="內容視窗示意圖，解除封鎖勾選框被圈起來">
+<rect x="10" y="10" width="400" height="250" rx="8" fill="#fff" stroke="#cfcac2"/><rect x="10" y="10" width="400" height="30" rx="8" fill="#f3f1ee"/><text x="24" y="30" font-size="13" fill="#333">家系圖小幫手_v3.1.zip 內容</text>
+<g font-size="12.5" fill="#333"><rect x="24" y="50" width="52" height="24" fill="#fff" stroke="#cfcac2"/><text x="36" y="67">一般</text><text x="88" y="67" fill="#888">安全性</text><text x="140" y="67" fill="#888">詳細資料</text>
+<line x1="24" y1="74" x2="396" y2="74" stroke="#cfcac2"/><text x="30" y="100">檔案類型：  壓縮的 (zipped) 資料夾</text><text x="30" y="124">位置：        C:\Users\…\Downloads</text><text x="30" y="148">大小：        2.2 MB</text>
+<text x="30" y="182">安全性：</text><text x="90" y="182">這個檔案來自其他電腦，可能</text><text x="90" y="199">已封鎖以協助保護此電腦。</text>
+<rect x="282" y="186" width="14" height="14" fill="#fff" stroke="#555"/><path d="M285 193l4 4 6-8" stroke="#6d4bb8" stroke-width="2.5" fill="none"/><text x="302" y="198">解除封鎖(K)</text></g>
+<rect x="274" y="178" width="120" height="30" rx="6" fill="none" stroke="#d9302c" stroke-width="3"/>
+<rect x="236" y="224" width="74" height="26" rx="5" fill="#6d4bb8"/><text x="273" y="242" text-anchor="middle" font-size="13" fill="#fff">確定</text><rect x="318" y="224" width="74" height="26" rx="5" fill="#fff" stroke="#cfcac2"/><text x="355" y="242" text-anchor="middle" font-size="13" fill="#333">取消</text>
+<rect x="231" y="219" width="84" height="36" rx="8" fill="none" stroke="#d9302c" stroke-width="3"/></svg><small class="fignote">示意圖</small></div></div>
+
+<h2 id="b">二、解壓縮（不要在壓縮檔裡直接開）</h2>
+<div class="step"><div><h3><span class="n">3</span>右鍵 →「全部解壓縮…」→「解壓縮」</h3>
+<ol><li>在壓縮檔上按右鍵，選<b>「全部解壓縮…」</b>（有些電腦寫「解壓縮全部」）。</li><li>位置建議選<b>桌面</b>，路徑短比較不會出錯。</li><li>按<b>「解壓縮」</b>，會打開一個新資料夾。</li></ol>
+<div class="warn">不要直接在壓縮檔裡雙擊程式：Windows 會從暫存區執行，常常打不開或存不了檔。</div>
+<p>v2.1 起，壓縮檔內的檔名都改成英文（例如 GenogramHelper.exe），避免 Windows 內建解壓縮出現亂碼或「檔名無效」的錯誤。</p></div>
+<div class="fig"><svg viewBox="0 0 420 240" role="img" aria-label="解壓縮視窗示意圖">
+<rect x="10" y="10" width="400" height="220" rx="8" fill="#fff" stroke="#cfcac2"/><rect x="10" y="10" width="400" height="30" rx="8" fill="#f3f1ee"/><text x="24" y="30" font-size="13" fill="#333">解壓縮壓縮的 (zipped) 資料夾</text>
+<g font-size="13" fill="#333"><text x="30" y="72" font-size="15" font-weight="700">選取目的地並解壓縮檔案</text><text x="30" y="100">檔案將解壓縮至這個資料夾：</text>
+<rect x="30" y="110" width="270" height="28" rx="4" fill="#fff" stroke="#9a948c"/><text x="38" y="129">C:\Users\…\Desktop\Genogram_…</text><rect x="308" y="110" width="80" height="28" rx="4" fill="#fff" stroke="#cfcac2"/><text x="348" y="129" text-anchor="middle">瀏覽…</text>
+<rect x="30" y="150" width="14" height="14" fill="#fff" stroke="#555"/><path d="M33 157l4 4 6-8" stroke="#6d4bb8" stroke-width="2.5" fill="none"/><text x="50" y="162">完成時顯示解壓縮的檔案</text></g>
+<rect x="232" y="190" width="80" height="28" rx="5" fill="#6d4bb8"/><text x="272" y="209" text-anchor="middle" font-size="13" fill="#fff">解壓縮</text><rect x="320" y="190" width="70" height="28" rx="5" fill="#fff" stroke="#cfcac2"/><text x="355" y="209" text-anchor="middle" font-size="13" fill="#333">取消</text>
+<rect x="227" y="185" width="90" height="38" rx="8" fill="none" stroke="#d9302c" stroke-width="3"/></svg><small class="fignote">示意圖</small></div></div>
+
+<h2 id="c">三、出現「Windows 已保護您的電腦」時</h2>
+<div class="step"><div><h3><span class="n">4</span>先點「其他資訊」</h3>
+<p>雙擊程式後，如果跳出藍色視窗「Windows 已保護您的電腦」，<b>不要按「不要執行」</b>，先點文字連結<b>「其他資訊」</b>。</p>
+<p>這是因為程式沒有購買數位簽章，Windows 不認得它，不代表有病毒。</p></div>
+<div class="fig"><svg viewBox="0 0 420 250" role="img" aria-label="Windows 已保護您的電腦 示意圖，其他資訊被圈起來">
+<rect x="10" y="10" width="400" height="230" fill="#1f5fa8"/><text x="30" y="56" font-size="22" fill="#fff">Windows 已保護您的電腦</text>
+<text x="30" y="92" font-size="12.5" fill="#e6efff">Microsoft Defender SmartScreen 已防止某個無法辨識的</text><text x="30" y="110" font-size="12.5" fill="#e6efff">應用程式啟動。執行此應用程式可能會讓您的電腦暴露</text><text x="30" y="128" font-size="12.5" fill="#e6efff">在風險之下。</text>
+<text x="30" y="160" font-size="13.5" fill="#fff" text-decoration="underline">其他資訊</text><rect x="22" y="142" width="74" height="28" rx="6" fill="none" stroke="#ff6b62" stroke-width="3"/>
+<rect x="296" y="196" width="98" height="30" fill="none" stroke="#fff"/><text x="345" y="216" text-anchor="middle" font-size="13" fill="#fff">不要執行</text></svg><small class="fignote">示意圖</small></div></div>
+
+<div class="step"><div><h3><span class="n">5</span>再按「仍要執行」</h3>
+<p>點了「其他資訊」後，會多出發行者「未知的發行者」與一個<b>「仍要執行」</b>按鈕，按下去就會開始。</p>
+<p>同一個檔案通常只會問這一次。</p></div>
+<div class="fig"><svg viewBox="0 0 420 250" role="img" aria-label="仍要執行 示意圖，按鈕被圈起來">
+<rect x="10" y="10" width="400" height="230" fill="#1f5fa8"/><text x="30" y="56" font-size="22" fill="#fff">Windows 已保護您的電腦</text>
+<text x="30" y="98" font-size="12.5" fill="#e6efff">應用程式：　GenogramHelper_Setup_v3.1.exe</text><text x="30" y="122" font-size="12.5" fill="#e6efff">發行者：　　未知的發行者</text>
+<rect x="186" y="196" width="98" height="30" fill="none" stroke="#fff"/><text x="235" y="216" text-anchor="middle" font-size="13" fill="#fff">仍要執行</text>
+<rect x="296" y="196" width="98" height="30" fill="none" stroke="#fff"/><text x="345" y="216" text-anchor="middle" font-size="13" fill="#fff">不要執行</text>
+<rect x="180" y="190" width="110" height="42" rx="6" fill="none" stroke="#ff6b62" stroke-width="3"/></svg><small class="fignote">示意圖</small></div></div>
+
+<h2 id="d">四、安裝（只有安裝版需要）</h2>
+<div class="step"><div><h3><span class="n">6</span>照安裝精靈按「下一步」</h3>
+<ol><li>雙擊 <b>GenogramHelper_Setup_v3.1.exe</b>。</li><li>按「下一步」→ 選要不要建立桌面捷徑 → 「安裝」。</li><li>最後勾「立即開啟」→「完成」。</li></ol>
+<div class="note">只安裝給目前使用者，不需要系統管理員密碼。之後從「開始」功能表或桌面捷徑開啟。</div>
+<p><b>免安裝版</b>不用做這一步：直接雙擊資料夾裡的 <b>GenogramHelper.exe</b>。</p></div>
+<div class="fig"><svg viewBox="0 0 420 240" role="img" aria-label="安裝精靈示意圖">
+<rect x="10" y="10" width="400" height="220" rx="8" fill="#fff" stroke="#cfcac2"/><rect x="10" y="10" width="120" height="220" rx="8" fill="#6d4bb8"/><rect x="40" y="40" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.5"/><circle cx="92" cy="51" r="11" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M51 62v12h41V62M71 74v10" stroke="#fff" stroke-width="2.5" fill="none"/><circle cx="71" cy="94" r="8" fill="#fff"/>
+<text x="146" y="50" font-size="16" font-weight="700" fill="#333">安裝 家系圖小幫手 v3.1</text><g font-size="12.5" fill="#555"><text x="146" y="80">這個程式可以繪製家系圖……</text><text x="146" y="100">只安裝給目前的使用者，</text><text x="146" y="118">不需要系統管理員權限。</text></g>
+<rect x="230" y="190" width="76" height="26" rx="5" fill="#6d4bb8"/><text x="268" y="208" text-anchor="middle" font-size="13" fill="#fff">下一步 &gt;</text><rect x="314" y="190" width="76" height="26" rx="5" fill="#fff" stroke="#cfcac2"/><text x="352" y="208" text-anchor="middle" font-size="13" fill="#333">取消</text>
+<rect x="225" y="185" width="86" height="36" rx="8" fill="none" stroke="#d9302c" stroke-width="3"/></svg><small class="fignote">示意圖</small></div></div>
+
+<h2 id="e">五、還是不行怎麼辦</h2>
+<table>
+<tr><th>狀況</th><th>原因</th><th>怎麼做</th></tr>
+<tr><td>解壓縮時出現「檔名無效」、亂碼或「路徑太長」</td><td>舊版 Windows 內建解壓縮不認得中文檔名；或資料夾太深</td><td>請用 v2.1 以上的壓縮檔（檔名已改英文）；解壓縮到<b>桌面</b></td></tr>
+<tr><td>藍色視窗沒有「仍要執行」</td><td>學校、機關的資訊政策禁止執行未簽章程式</td><td>改用<b>網頁版</b>（GenogramHelper_Web.html，用 Edge 或 Chrome 開啟），或請資訊人員協助</td></tr>
+<tr><td>Windows 11 顯示「智慧型應用程式控制已封鎖」</td><td>這個功能開啟時會直接封鎖未簽章程式，沒有略過按鈕</td><td>改用<b>網頁版</b>；不建議為此關閉該保護功能</td></tr>
+<tr><td>防毒軟體把程式隔離或刪除</td><td>防毒軟體對新程式較保守</td><td>改用網頁版，或請資訊人員把程式加入例外</td></tr>
+<tr><td>出現「這台電腦沒有 WebView2 元件」</td><td>少了 Windows 的顯示元件</td><td>程式會自動改用瀏覽器開啟，可照常使用</td></tr>
+<tr><td>聊天室或瀏覽器說「無法下載」</td><td>瀏覽器常擋 .exe 檔</td><td>下載 .zip 版本，再照本圖解解壓縮</td></tr>
+</table>
+<div class="note"><b>網頁版</b>功能和程式版相同：在 GenogramHelper_Web.html 上按右鍵 →「開啟檔案」→ 選 Microsoft Edge。存檔會以下載方式存到「下載」資料夾。</div>
+</main>
+<footer style="text-align:center;color:#777;font-size:13px;margin:30px 0 20px;line-height:1.7">家系圖小幫手 v3.1<br>設計：屏東縣復興國小 專輔老師 張育宏 與 Claude 共同協作<br>Email：<a href="mailto:yuhungcareu@gmail.com">yuhungcareu@gmail.com</a></footer>
+</body>
+</html>
