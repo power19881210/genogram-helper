@@ -300,7 +300,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--acc)}
 <p><b>存檔與開啟</b>：存成「.geno」家系圖檔，在檔案上點兩下就會用本程式開啟；程式已開著時，會開在新分頁。舊的 .json 檔也能用「開啟」讀取。</p>
 <p><b>匯出與列印</b>：「匯出」可存 PNG、PDF、PowerPoint、SVG；PDF 與 PowerPoint 裡的圖形和文字都能再編輯。「列印」（Ctrl+P）直接印出。</p>
 <p><b>快捷鍵與右鍵</b>：Ctrl+C／X／V 複製、剪下、貼上（可貼 Word 文字、Excel 儲存格），Ctrl+Z 復原、Ctrl+D 再製、F2 編輯。完整清單按 Ctrl+/ 或「說明」→「快捷鍵」。在圖上按滑鼠右鍵，也能找到常用功能。</p>
-<p style="margin-top:12px;color:var(--quiet)">版本 v3.1　｜　設計：屏東縣復興國小 專輔老師 張育宏 與 Claude 共同協作　｜　Email：<a href="mailto:yuhungcareu@gmail.com">yuhungcareu@gmail.com</a></p></div><div class="row" style="justify-content:flex-end"><button class="btn pri" data-close>好</button></div></div></div>
+<p style="margin-top:12px;color:var(--quiet)">版本 v3.1　｜　設計：屏東縣復興國小 專輔老師 張育宏 與 Claude 共同協作　｜　Email：<a href="mailto:yuhungcareu@gmail.com">yuhungcareu@gmail.com</a>　｜　本程式免費使用，請勿拿來營利。</p></div><div class="row" style="justify-content:flex-end"><button class="btn pri" data-close>好</button></div></div></div>
 
 <input type="file" id="fileIn" accept=".geno,.json,.pptx,.docx,.docm" style="display:none"><input type="file" id="impIn" accept=".pptx,.docx,.docm,.ppt,.doc" style="display:none">
 <div id="guide" aria-label="繪製指南與範例"><div class="gh"><b>繪製指南與範例</b><input id="gq" type="search" placeholder="搜尋，例如：再婚、收養、同居、重組家庭"><button class="btn" id="gClose" title="關閉（F1）">✕</button></div><div id="gnav"></div><div id="gbody"></div></div>
@@ -313,6 +313,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--acc)}
   <p style="margin:0 0 4px;line-height:1.7">設計：屏東縣復興國小 專輔老師 <b>張育宏</b><br>與 Claude 共同協作</p>
   <p style="margin:0 0 16px">Email：<a href="mailto:yuhungcareu@gmail.com">yuhungcareu@gmail.com</a></p>
   <p class="help" style="margin:0 0 14px">家系圖與生態圖繪製工具。所有資料只存在你的電腦或手機，不會上傳到網路。</p>
+  <p style="margin:0 0 16px;padding:8px 12px;border-radius:10px;background:var(--acc2,#f1ecfa);font-weight:600">本程式免費使用，請勿拿來營利。</p>
   <div class="row" style="justify-content:center"><button class="btn pri" data-close>好</button></div></div></div>
 <div id="scrim"></div>
 <div id="fabs"><button id="fabTools"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><circle cx="17.5" cy="6.5" r="3.5"/><path d="M6.5 14v7M3 17.5h7M14 14h7v7h-7z"/></svg>符號與線條</button><button id="fabProps"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>屬性</button></div>
@@ -1954,7 +1955,7 @@ const GUIDE = [
   <ol><li>「插入」→「生態圖」開新分頁，中央是案主家庭，周圍是常見的外部系統。</li><li>雙擊或在右側修改圓圈名稱；左側「外部系統」可再加圓圈。</li><li>點左側「生態圖」的線型，依序點中央和外部系統，畫出連結。</li><li>圓圈大小可表示系統的重要程度；底色可區分正式（學校、醫療）與非正式（親友）支持。</li></ol>
   <div class="tip">可以把家系圖複製貼到中央圓圈旁邊，讓家庭結構和外部資源同時呈現。</div>`]
 ];
-const GUIDE_CREDIT = `<p class="credit">家系圖小幫手 v3.1<br>設計：屏東縣復興國小 專輔老師 張育宏 與 Claude 共同協作<br>Email：<a href="mailto:yuhungcareu@gmail.com">yuhungcareu@gmail.com</a></p>`;
+const GUIDE_CREDIT = `<p class="credit">家系圖小幫手 v3.1<br>設計：屏東縣復興國小 專輔老師 張育宏 與 Claude 共同協作<br>Email：<a href="mailto:yuhungcareu@gmail.com">yuhungcareu@gmail.com</a><br>本程式免費使用，請勿拿來營利。</p>`;
 function guideRender(q){ q = (q || '').trim(); let nav = '', body = '';
   GUIDE.forEach(([short, title, fn], i) => { const h = fn(); const plain = (title + h.replace(/<[^>]+>/g, ' ')); if (q && !plain.includes(q)) return;
     nav += `<button data-gs="${i}" class="${short.startsWith('★') ? 'star' : ''}">${short}</button>`; body += `<h2 id="gs${i}">${title}</h2>${h}`; });
